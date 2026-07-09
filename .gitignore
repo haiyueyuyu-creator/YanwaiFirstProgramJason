@@ -1,0 +1,8 @@
+node_modules/
+vendor/WebGL-Fluid-Simulation/
+.env
+.env.local
+*.log
+dist/
+.DS_Store
+Thumbs.db

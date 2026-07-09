@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>言外 | Unspoken Forms</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="entryGate" class="entry-gate" aria-label="众口入口">
+      <div id="mouthWall" class="mouth-wall" aria-hidden="true"></div>
+      <div class="entry-vignette" aria-hidden="true"></div>
+      <div class="entry-camera-wrap">
+        <video id="entryCamera" playsinline muted></video>
+        <canvas id="entryFaceCanvas" width="360" height="260" aria-hidden="true"></canvas>
+        <div class="entry-camera-mask" aria-hidden="true"></div>
+      </div>
+      <div class="entry-copy">
+        <p class="entry-kicker">THE CHORUS OF MOUTHS</p>
+        <h2>张开嘴，进入言外</h2>
+        <p id="entryStatus">开启摄像头后，用你的嘴打断这面无声的众口墙。</p>
+        <button id="entryStartBtn" type="button">开启入口识别</button>
+        <button id="entrySkipBtn" class="entry-skip" type="button">暂时跳过</button>
+      </div>
+      <div class="entry-progress" aria-hidden="true"><span id="entryProgress"></span></div>
+    </section>
+    <main class="shell ink-focus">
+      <section class="stage-panel">
+        <div class="gallery-depth" aria-hidden="true">
+          <div class="side-wall left-wall"></div>
+          <div class="side-wall right-wall"></div>
+          <div class="red-gallery-panel"></div>
+          <div class="floor-glow"></div>
+        </div>
+        <div class="paper-screen" aria-hidden="true"></div>
+        <canvas id="fluidCanvas" aria-label="WebGL 计算水墨流体"></canvas>
+        <canvas id="inkCanvas" width="1400" height="900" aria-label="情绪显影视觉画布"></canvas>
+        <div class="human-shadow" aria-hidden="true"></div>
+        <video id="cameraPreview" playsinline muted></video>
+        <canvas id="trackingCanvas" width="320" height="240" aria-label="MediaPipe 识别窗口"></canvas>
+        <div class="stage-overlay">
+          <div>
+            <p class="eyebrow">情绪显影室 / Unspoken Forms</p>
+            <h1>言外</h1>
+            <p class="subtitle">当语言不足以承载情绪，让声音、触摸、身体与碎片词共同显影。</p>
+          </div>
+          <button id="projectionBtn" class="ghost-button" type="button">投影模式</button>
+        </div>
+        <div class="mood-entry" aria-label="情绪视觉入口">
+          <button class="mood-button" data-mood="light" type="button">
+            <span>有光</span>
+            <small>外放 / 高饱和</small>
+          </button>
+          <button class="mood-button active" data-mood="balance" type="button">
+            <span>平衡</span>
+            <small>温润 / 矿物色</small>
+          </button>
+          <button class="mood-button" data-mood="sink" type="button">
+            <span>沉入</span>
+            <small>内收 / 低饱和</small>
+          </button>
+          <button class="mood-button sensor-button" id="stageBodyBtn" type="button">
+            <span>身体输入</span>
+            <small>MediaPipe 双手扰动</small>
+          </button>
+          <button class="mood-button sensor-button" id="selfDisturbBtn" type="button">
+            <span>自我扰动</span>
+            <small>持续流动 / 色彩体感</small>
+          </button>
+          <button class="mood-button sensor-button" id="stageAudioBtn" type="button">
+            <span>声音输入</span>
+            <small>影响流体 / 无可视化层</small>
+          </button>
+        </div>
+        <div class="gesture-guide" aria-live="polite">
+          <strong>手势交互规则</strong>
+          <p>双手进入画面后会替代鼠标扰动底版。</p>
+          <ul>
+            <li>双手拉开：扩大扰动范围</li>
+            <li>双手靠近：收束墨团</li>
+            <li>快速移动：增强流体冲击</li>
+            <li>停住不动：产生局部沉积</li>
+            <li>双手旋转：生成旋涡</li>
+          </ul>
+        </div>
+        <div class="self-disturb-guide" aria-live="polite">
+          <strong>自我扰动</strong>
+          <p>画面会持续生成流动的色彩场。你可以先不输入文字或动作，只观察色彩、明度和速度带来的情绪体感，再选择是否进入身体输入。</p>
+        </div>
+        <div class="hand-cursor left-hand-cursor" data-hand-cursor="0" aria-hidden="true"></div>
+        <div class="hand-cursor right-hand-cursor" data-hand-cursor="1" aria-hidden="true"></div>
+        <div id="bodyStatus" class="body-status">身体输入未启动</div>
+      </section>
+
+      <aside class="control-panel">
+        <section class="intro-card">
+          <p class="eyebrow">Unspoken Forms / 言外</p>
+          <p class="prompt">把说不出口的状态显影出来。</p>
+          <p class="hint">按四个步骤完成一次表达：选择状态、留下信号、生成转译、保存卡片。</p>
+        </section>
+
+        <nav class="step-tabs" aria-label="表达流程">
+          <button class="step-tab active" data-step-target="state" type="button"><span>01</span> 状态</button>
+          <button class="step-tab" data-step-target="signal" type="button"><span>02</span> 输入</button>
+          <button class="step-tab" data-step-target="translate" type="button"><span>03</span> 转译</button>
+          <button class="step-tab" data-step-target="card" type="button"><span>04</span> 卡片</button>
+        </nav>
+
+        <section class="step-panel active" data-step-panel="state">
+          <div class="step-head">
+            <span>Step 01</span>
+            <h2>选择此刻的显影状态</h2>
+            <p>这不是情绪诊断，只是为画面选择一组明度、速度与色彩气候。</p>
+          </div>
+
+          <section class="module">
+            <span class="label">状态入口</span>
+            <div class="inline-mood-grid">
+              <button class="mood-choice" data-step-mood="light" type="button">
+                <span>有光</span>
+                <small>外放 / 高饱和 / 快速扰动</small>
+              </button>
+              <button class="mood-choice active" data-step-mood="balance" type="button">
+                <span>平衡</span>
+                <small>温润 / 中明度 / 稳定流动</small>
+              </button>
+              <button class="mood-choice" data-step-mood="sink" type="button">
+                <span>沉入</span>
+                <small>内收 / 低饱和 / 慢速扩散</small>
+              </button>
+            </div>
+          </section>
+
+          <section class="module">
+            <span class="label">意象标签</span>
+            <div class="chips" id="metaphorChips">
+              <button class="chip active" data-metaphor="fog" type="button">雾</button>
+              <button class="chip" data-metaphor="water" type="button">水</button>
+              <button class="chip" data-metaphor="crack" type="button">裂缝</button>
+              <button class="chip" data-metaphor="glass" type="button">玻璃</button>
+              <button class="chip" data-metaphor="room" type="button">潮湿房间</button>
+              <button class="chip" data-metaphor="light" type="button">无法关闭的灯</button>
+            </div>
+          </section>
+
+          <div class="step-actions">
+            <button class="primary-step-button" data-step-next="signal" type="button">继续输入信号</button>
+          </div>
+        </section>
+
+        <section class="step-panel" data-step-panel="signal">
+          <div class="step-head">
+            <span>Step 02</span>
+            <h2>留下语言之外的信号</h2>
+            <p>声音、身体和碎片文字都只是显影材料，用户保留最终解释权。</p>
+          </div>
+
+          <section class="module">
+            <div class="module-head">
+              <span>自我扰动</span>
+              <button id="selfDisturbControlBtn" type="button">开启扰动</button>
+            </div>
+            <p class="hint">不输入文字、不启动摄像头，让底版自行流动。它适合用来从色彩、速度和明度中先感受状态。</p>
+          </section>
+
+          <section class="module">
+            <div class="module-head">
+              <span>声息</span>
+              <button id="audioBtn" type="button">开启声息</button>
+            </div>
+            <div class="meters">
+              <label>音量 <meter id="volumeMeter" min="0" max="1" value="0"></meter></label>
+              <label>静默 <meter id="silenceMeter" min="0" max="1" value="0.5"></meter></label>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-head">
+              <span>身体输入</span>
+              <button id="bodyBtn" type="button">开启识别</button>
+            </div>
+            <div class="body-settings">
+              <label><input id="showRecognitionInput" type="checkbox" checked /> 显示识别窗口</label>
+              <label>灵敏度 <input id="motionSensitivityInput" type="range" min="0.5" max="2" value="1" step="0.1" /></label>
+            </div>
+            <div class="recognition-window">
+              <video id="controlCameraPreview" playsinline muted></video>
+              <canvas id="controlTrackingCanvas" width="320" height="240"></canvas>
+              <div class="recognition-caption" id="recognitionCaption">等待授权摄像头</div>
+            </div>
+            <p class="hint">双手位置会替代鼠标扰动底版；距离、速度、开合和停顿会进入显影参数。</p>
+          </section>
+
+          <section class="module">
+            <label class="label" for="wordInput">碎片语言</label>
+            <textarea id="wordInput" rows="3" placeholder="例如：累 / 不想解释 / 很吵 / 没事 / 其实不是没事"></textarea>
+          </section>
+
+          <div class="step-actions">
+            <button class="ghost-step-button" data-step-next="state" type="button">返回状态</button>
+            <button class="primary-step-button" data-step-next="translate" type="button">进入转译</button>
+          </div>
+        </section>
+
+        <section class="step-panel" data-step-panel="translate">
+          <div class="step-head">
+            <span>Step 03</span>
+            <h2>让 AI 协助转译</h2>
+            <p>AI 不判断情绪，只把多模态信号整理成三种可修改的表达版本。</p>
+          </div>
+
+          <section class="module">
+            <label class="label" for="languageSelect">Language / 输出语言</label>
+            <select id="languageSelect" class="select-input">
+              <option value="zh-CN">中文</option>
+              <option value="en-US">English</option>
+              <option value="bilingual">中文 + English</option>
+            </select>
+            <p class="hint">选择 AI 转译与表达卡片的文本语言。</p>
+          </section>
+
+          <section class="module">
+            <div class="module-head">
+              <span>转译</span>
+              <button id="generateBtn" type="button">生成表达</button>
+            </div>
+            <label class="label" for="apiKeyInput">阿里云 DashScope API Key，本地 Demo 可选</label>
+            <input id="apiKeyInput" class="text-input" type="password" placeholder="DashScope API Key；只保存在当前浏览器会话" autocomplete="off" />
+            <p id="aiStatus" class="hint">可以临时填写 API Key，也可以在服务端设置 DASHSCOPE_API_KEY；没有 Key 时会自动使用离线表达引擎。</p>
+            <div class="outputs">
+              <article><h3>给自己</h3><p id="selfText"></p></article>
+              <article><h3>给亲近的人</h3><p id="closeText"></p></article>
+              <article><h3>给照护者 / 老师</h3><p id="careText"></p></article>
+            </div>
+          </section>
+
+          <div class="step-actions">
+            <button class="ghost-step-button" data-step-next="signal" type="button">返回输入</button>
+            <button class="primary-step-button" data-step-next="card" type="button">查看卡片</button>
+          </div>
+        </section>
+
+        <section class="step-panel" data-step-panel="card">
+          <div class="step-head">
+            <span>Step 04</span>
+            <h2>保存一次显影结果</h2>
+            <p>表达卡片可以作为个人记录、沟通媒介，也可以进入后续展示与打印。</p>
+          </div>
+
+          <section class="module">
+            <div class="module-head">
+              <span>文字海报</span>
+              <button id="exportPosterBtn" type="button">导出海报 PNG</button>
+            </div>
+            <canvas id="posterCanvas" width="1080" height="1920"></canvas>
+          </section>
+
+          <section class="module">
+            <div class="module-head">
+              <span>显影卡片</span>
+              <button id="exportBtn" type="button">导出卡片 PNG</button>
+            </div>
+            <canvas id="cardCanvas" width="1240" height="1754"></canvas>
+          </section>
+
+          <div class="step-actions">
+            <button class="ghost-step-button" data-step-next="translate" type="button">返回转译</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>
