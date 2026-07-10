@@ -1,120 +1,189 @@
-# 言外 / Unspoken Forms
+# 《言外》Unspoken Forms
 
-> A multimodal affective translation system for non-verbal emotional expression.
+## 项目简介
 
-《言外》是一套基于多模态感知、实时视觉计算与生成式 AI 的非语言情绪显影系统。它面向“说不清、说不出、不想解释”的表达情境，通过声音、身体、触摸轨迹、视觉意象与碎片语言，将难以直接言说的状态转译为计算水墨视觉、AI 表达文本、静态海报与可导出的显影卡片。
+《言外》是一套基于多模态感知、实时视觉计算与生成式 AI 的非语言情绪显影系统。项目面向“说不清、说不出、不想解释”的表达情境，通过声音、身体、触摸轨迹、视觉意象与碎片语言，将难以直接言说的状态转化为计算水墨视觉、AI 辅助表达文本、静态海报与可导出的显影卡片。
 
-项目不进行心理诊断，也不替用户判断情绪类别。系统只提供一种可被用户确认、修改、保存和分享的表达媒介，并保留用户对自身状态的最终解释权。
+本项目不进行心理诊断，也不替用户判断情绪类别。系统只提供一种可被用户确认、修改、保存和分享的表达媒介，并保留用户对自身状态的最终解释权。
 
-## Project Statement
+## 核心问题
 
-The project asks:
+本项目关注的不是“如何识别情绪”，而是：
 
-> When language temporarily fails, how else can a person express themself through body, sound, touch, pause, color, metaphor, and fragmented words?
+> 当语言暂时失效时，人还能如何通过身体、声音、触摸、停顿、颜色、意象和碎片文字表达自己？
 
-Unspoken Forms treats expression as a process of exposure. It does not classify users into fixed emotional labels. Instead, it helps vague inner states become visible through interactive computation and poetic AI-assisted translation.
+因此，《言外》将表达理解为一种“显影”过程。系统不把用户归类为某种固定情绪，而是帮助模糊、未完成、难以说出口的状态逐渐浮现。
 
-## Key Features
+## 主要功能
 
-- **Mouth Gate Entrance**  
-  A black-and-white animated “chorus of mouths” entrance. The user can open the system by mouth detection through the camera, or skip the entrance manually.
+### 1. 众口入口
 
-- **Three Affective Visual Modes**  
-  - `Luminous / 有光`: high saturation, outward movement, strong brightness contrast.
-  - `Balanced / 平衡`: mineral tones, moderate contrast, stable flow.
-  - `Submerged / 沉入`: low saturation, ink-darkroom atmosphere, slower diffusion.
+进入网站时，用户会看到一面由不同嘴部素材组成的黑白“众口墙”。这些嘴以不同节奏进行开合动画，中央保留摄像头识别窗口。用户可以通过张嘴触发入口，也可以手动跳过。
 
-- **Metaphor System**  
-  Eighteen visual metaphors are grouped by affective mode:
-  - Luminous: 晨光、风、焰、海面、脉冲、开窗
-  - Balanced: 石、苔、月光、矿物、庭院、呼吸
-  - Submerged: 雾、水、裂缝、玻璃、潮湿房间、无法关闭的灯
+### 2. 三种情绪视觉入口
 
-- **WebGL Fluid Visual Layer**  
-  Real-time fluid simulation adapted from Pavel Dobryakov’s WebGL Fluid Simulation, recolored into a computational ink and darkroom visual language.
+系统提供三种视觉状态：
 
-- **Body Input**  
-  MediaPipe-based hand/body interaction maps hand distance, movement speed, openness, relative movement, and stillness into fluid disturbance and trace deposition.
+- **有光 / Luminous**：高饱和、外放、明度差强、扰动速度快。
+- **平衡 / Balanced**：矿物色、温和、稳定、中等明度与速度。
+- **沉入 / Submerged**：低饱和、内收、缓慢扩散、计算水墨暗房感。
 
-- **Audio Input**  
-  Web Audio API extracts volume, attack, rhythm, low/high frequency energy, and silence duration. These signals influence the fluid field without performing rigid emotion classification.
+### 3. 意象标签系统
 
-- **Fragmented Text + AI Translation**  
-  Users can enter short fragments instead of complete sentences. The system generates three non-diagnostic expression versions:
-  - for oneself
-  - for someone close
-  - for a teacher, counselor, or caregiver
+不同状态对应不同意象，意象会影响最后生成的海报和显影卡片底版。
 
-- **Poster and Darkroom Card Export**  
-  The system exports two PNG images:
-  - a metaphor-based poster with AI expression text
-  - a darkroom exposure card containing the chosen metaphor background, WebGL fluid still frame, interaction traces, and AI text
+**有光：**
 
-## Technical Stack
+- 晨光
+- 风
+- 焰
+- 海面
+- 脉冲
+- 开窗
+
+**平衡：**
+
+- 石
+- 苔
+- 月光
+- 矿物
+- 庭院
+- 呼吸
+
+**沉入：**
+
+- 雾
+- 水
+- 裂缝
+- 玻璃
+- 潮湿房间
+- 无法关闭的灯
+
+### 4. WebGL 计算水墨视觉
+
+项目使用 WebGL Fluid Simulation 构建实时流体视觉，并将其重新设计为“计算水墨暗房”的视觉语言。用户的触摸、声音和身体输入会改变流体的扰动、扩散、沉积与明度变化。
+
+### 5. 身体输入
+
+系统使用 MediaPipe 捕捉用户双手，并将身体行为转化为视觉扰动参数。
+
+当前使用的参数包括：
+
+- 双手距离：控制扰动范围。
+- 手部速度：控制扰动强度。
+- 手势开合：影响明度、饱和度和扩散感。
+- 双手相对运动：影响聚散、拖拽和旋涡。
+- 停顿时间：生成局部沉积和显影痕迹。
+
+### 6. 声音输入
+
+声音输入不做“叹气、哭泣、焦虑”等强分类判断，而是提取声音的声学特征，并转译为流体干预。
+
+当前使用的声音特征包括：
+
+- 音量
+- 节奏变化
+- 突发音
+- 低频能量
+- 高频能量
+- 静默时长
+
+### 7. 碎片语言与 AI 表达
+
+用户不需要写完整句子，可以只输入几个词，例如：
+
+```text
+累 / 不想解释 / 很吵 / 没事 / 其实不是没事
+```
+
+系统会结合当前意象、视觉状态、声音参数、身体参数和碎片词，生成三种非诊断化表达文本：
+
+- 给自己的版本
+- 给亲近的人的版本
+- 给老师、咨询师或照护者的版本
+
+没有配置 API Key 时，系统会使用本地离线表达逻辑；配置 API 后，可以调用阿里云 DashScope 或 OpenAI 兼容接口。
+
+### 8. 海报与显影卡片导出
+
+系统最终会生成两张 PNG 图片：
+
+1. **文字海报**  
+   使用当前意象对应的海报底版，并排版 AI 生成的表达文字。
+
+2. **显影卡片**  
+   使用当前意象对应的暗房卡片底版，并叠加 WebGL 流体静帧、触摸 / 身体输入痕迹和 AI 表达文本。
+
+## 技术栈
 
 - HTML / CSS / JavaScript
-- Node.js local server
+- Node.js 本地服务
 - WebGL Fluid Simulation
 - MediaPipe Tasks Vision
 - Web Audio API
-- Canvas rendering and PNG export
-- Alibaba Cloud DashScope compatible-mode API
-- Optional OpenAI-compatible fallback
-- Node test runner
+- Canvas PNG Export
+- Alibaba Cloud DashScope API
+- OpenAI-compatible API fallback
+- Node.js Test Runner
 
-## Repository Structure
+## 项目结构
 
 ```text
 yanwai-unspoken-forms/
 ├─ assets/
-│  ├─ darkroom-cards/       # 18 metaphor-based darkroom card backgrounds
-│  ├─ dynamic-posters/      # 18 metaphor-based poster backgrounds
-│  └─ mouth-wall/           # entrance mouth image assets
-├─ models/                  # local model or demo assets if needed
+│  ├─ darkroom-cards/       # 18 张意象暗房卡片底版
+│  ├─ dynamic-posters/      # 18 张意象海报底版
+│  └─ mouth-wall/           # 入口众口墙素材
+├─ models/                  # 可选模型或演示资源
 ├─ src/
-│  ├─ app.mjs               # main UI, interaction, card/poster export logic
-│  ├─ emotionCore.mjs       # affect parameters, fallback text, prompt payload
-│  ├─ entryGate.mjs         # mouth entrance and MediaPipe face detection
-│  ├─ fluidSim.mjs          # WebGL fluid renderer
-│  └─ handInput.mjs         # MediaPipe hand/body input
+│  ├─ app.mjs               # 主界面、交互、导出逻辑
+│  ├─ emotionCore.mjs       # 情绪参数、意象标签、离线表达与 AI payload
+│  ├─ entryGate.mjs         # 众口入口与嘴部识别
+│  ├─ fluidSim.mjs          # WebGL 流体视觉
+│  └─ handInput.mjs         # MediaPipe 手部输入
 ├─ tests/
-│  └─ emotionCore.test.mjs  # core affect and prompt tests
-├─ index.html               # application shell
-├─ styles.css               # visual system and layout
-├─ server.mjs               # static server and AI API proxy
-├─ project_summary.py       # repository summary helper
-├─ NOTICE.md                # third-party attribution
-├─ .env.example             # local API key template
+│  └─ emotionCore.test.mjs  # 核心逻辑测试
+├─ index.html
+├─ styles.css
+├─ server.mjs
+├─ project_summary.py
+├─ NOTICE.md
+├─ LICENSE
+├─ .env.example
 ├─ .gitignore
 ├─ package.json
 └─ README.md
 ```
 
-See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for a more detailed file-level explanation.
+更详细的文件说明见：
 
-## Getting Started
+```text
+docs/PROJECT_STRUCTURE.md
+```
 
-### 1. Install dependencies
+## 运行方式
+
+### 1. 安装依赖
 
 ```bash
 pnpm install
 ```
 
-If `pnpm` is not available, use:
+如果没有安装 `pnpm`，也可以使用：
 
 ```bash
 npm install
 ```
 
-### 2. Configure environment variables
+### 2. 配置环境变量
 
-Copy `.env.example` to `.env`:
+复制 `.env.example` 为 `.env`：
 
 ```bash
 cp .env.example .env
 ```
 
-Then edit `.env`:
+然后填写：
 
 ```env
 DASHSCOPE_API_KEY=replace_me
@@ -125,43 +194,51 @@ DASHSCOPE_MODEL=qwen-plus
 # OPENAI_MODEL=gpt-5.5
 ```
 
-Do not commit `.env`. It is already ignored by `.gitignore`.
+请不要把 `.env` 上传到 GitHub。项目已经在 `.gitignore` 中忽略 `.env`。
 
-### 3. Run the local server
+### 3. 启动本地服务
 
 ```bash
 pnpm start
 ```
 
-Open:
+打开浏览器访问：
 
 ```text
 http://localhost:5173/
 ```
 
-### 4. Run tests
+### 4. 运行测试
 
 ```bash
 pnpm test
 ```
 
-## AI API Behavior
+## API 说明
 
-The server endpoint `/api/express` works as a local proxy. It prefers Alibaba Cloud DashScope when `DASHSCOPE_API_KEY` or `ALIYUN_API_KEY` is configured. If no key is available, the frontend falls back to a local non-diagnostic expression generator.
+后端接口 `/api/express` 用作本地 AI API 代理。
 
-API keys are never required to be hard-coded in frontend code.
+优先读取：
 
-## Design and Research Alignment
+```text
+DASHSCOPE_API_KEY
+```
 
-This project is aligned with several SIGGRAPH-adjacent directions:
+如果未配置阿里云 DashScope，也可以使用 OpenAI-compatible fallback。
 
-- **Interactive Techniques**: body, sound, touch, and fragmented language as low-pressure input channels.
-- **Real-Time Visual Computing**: WebGL fluid simulation as a real-time affective material.
-- **Generative AI**: AI as an expression collaborator rather than a diagnostic authority.
-- **Cross-Modal Creativity**: sound becomes disturbance, pause becomes deposition, touch becomes trace, fragments become text.
-- **Art + Social Impact**: supporting non-verbal expression, weak expression, intimate communication, and care-oriented communication contexts.
+如果没有任何 API Key，系统会自动切换到本地离线表达逻辑，保证 Demo 可以继续运行。
 
-Potential future submission or research directions:
+## 与 SIGGRAPH 方向的关系
+
+本项目与以下方向具有较强关联：
+
+- **Interactive Techniques**：身体、声音、触摸和碎片语言共同构成低压力输入方式。
+- **Real-Time Visual Computing**：WebGL 流体模拟作为实时情绪显影材料。
+- **Generative AI**：AI 作为表达协作者，而不是诊断者。
+- **Cross-Modal Creativity**：声音变成扰动，停顿变成沉积，触摸变成痕迹，碎片词变成表达文本。
+- **Art + Social Impact**：关注语言失效、弱表达、亲密沟通、照护沟通与技术伦理。
+
+后续可延展方向包括：
 
 - SIGGRAPH Art Gallery
 - SIGGRAPH Emerging Technologies
@@ -172,28 +249,39 @@ Potential future submission or research directions:
 - Leonardo
 - International Journal of Human-Computer Studies
 
-## Ethics and Scope
+## 项目伦理
 
-Unspoken Forms is not a medical, psychological, or therapeutic product. It does not diagnose, classify, or evaluate the user’s mental health. It is an interactive art prototype and communication-support system.
+《言外》不是医疗、心理咨询或治疗工具。它不提供心理诊断，不判断用户是否患有某种疾病，也不替用户定义自身状态。
 
-Design principles:
+项目遵循以下原则：
 
-- no diagnostic labels
-- no forced emotional classification
-- no claim of treatment effect
-- user has final interpretive authority
-- AI text must remain editable, optional, and discardable
+- 不使用诊断标签
+- 不进行强制情绪分类
+- 不宣称治疗效果
+- 保留用户最终解释权
+- AI 文本必须可修改、可删除、可拒绝
 
-## Credits and Attribution
+## 第三方与素材说明
 
-The WebGL fluid layer is adapted from:
+WebGL 流体部分改写自 Pavel Dobryakov 的开源项目：
 
-- Pavel Dobryakov, [WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation), MIT License
+- WebGL-Fluid-Simulation
+- https://github.com/PavelDoGreat/WebGL-Fluid-Simulation
+- License: MIT
 
-See [NOTICE.md](NOTICE.md) for attribution details.
+详细说明见：
 
-Visual assets in `assets/` are project-specific demo assets prepared for this prototype. Before publishing the repository publicly, ensure that all image sources have appropriate usage rights.
+```text
+NOTICE.md
+```
+
+`assets/` 中的视觉素材为本项目 Demo 使用素材。若将仓库公开发布，请确认所有图片素材具有可公开展示和传播的使用权。
 
 ## License
 
-This repository contains original prototype code, project-specific visual assets, and adapted third-party code. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+本仓库包含原创原型代码、项目视觉素材和改写的第三方代码。具体授权说明见：
+
+```text
+LICENSE
+NOTICE.md
+```
